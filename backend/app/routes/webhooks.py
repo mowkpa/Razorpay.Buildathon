@@ -19,7 +19,7 @@ router = APIRouter(tags=["Razorpay Webhooks"])
 
 
 def find_transaction_by_payment_payload(db, payment_entity: dict):
-    """Finds matching transaction by Razorpay payment ID, notes, or default fallback."""
+    """Finds matching transaction by Razorpay payment ID or transaction notes."""
     notes = payment_entity.get("notes", {})
     txn_id = notes.get("transaction_id") or notes.get("txn_id") or payment_entity.get("description")
 
@@ -34,8 +34,7 @@ def find_transaction_by_payment_payload(db, payment_entity: dict):
         if tx:
             return tx
 
-    # Fallback to active golden transaction if in demo mode
-    return db.query(Transaction).filter(Transaction.id == "TXN_0042").first()
+    return None
 
 
 async def process_payment_captured(db, payload: dict, correlation_id: str = None):
@@ -134,7 +133,7 @@ async def razorpay_webhook(request: Request):
             detail="Missing Razorpay signature"
         )
 
-    secret = os.getenv("RAZORPAY_WEBHOOK_SECRET", "whsec_test_secret_recovery_ai_2026")
+    secret = os.getenv("RAZORPAY_WEBHOOK_SECRET", "").strip()
     if not secret:
         raise HTTPException(
             status_code=500,

@@ -5,7 +5,16 @@ import { recoveryOrchestrator } from '@/lib/recovery-engine';
 
 export async function POST(req: NextRequest) {
   try {
-    const rawPayload = await req.json();
+    const secret = process.env.RAZORPAY_WEBHOOK_SECRET?.trim();
+    if (!secret) return NextResponse.json({ success: false }, { status: 503 });
+    const signature = req.headers.get('x-razorpay-signature') ?? '';
+    const body = Buffer.from(await req.arrayBuffer());
+    const expected = crypto.createHmac('sha256', secret).update(body).digest();
+    if (!/^[a-f0-9]{64}$/i.test(signature) ||
+        !crypto.timingSafeEqual(expected, Buffer.from(signature, 'hex'))) {
+      return NextResponse.json({ success: false }, { status: 401 });
+    }
+    const rawPayload = JSON.parse(body.toString('utf8'));
     const event = rawPayload.event;
     const payload = rawPayload.payload;
 
@@ -111,7 +120,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to process webhook' },
+      { success: false, error: 'Failed to process webhook' },
       { status: 500 }
     );
   }

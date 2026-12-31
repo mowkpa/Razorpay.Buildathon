@@ -13,9 +13,11 @@ def client():
         yield test_client
 
 
-@pytest.fixture
-def webhook_secret():
-    return os.getenv("RAZORPAY_WEBHOOK_SECRET", "whsec_test_secret_recovery_ai_2026")
+@pytest.fixture(autouse=True)
+def webhook_secret(monkeypatch):
+    secret = os.urandom(32).hex()
+    monkeypatch.setenv("RAZORPAY_WEBHOOK_SECRET", secret)
+    return secret
 
 
 def generate_signature(body: bytes, secret: str) -> str:

@@ -19,10 +19,10 @@ export class MappleRazorpayService {
   private isMockMode: boolean = false;
 
   constructor() {
-    this.keyId = process.env.RAZORPAY_KEY_ID || 'rzp_test_mock';
-    this.keySecret = process.env.RAZORPAY_KEY_SECRET || 'mock_secret';
+    this.keyId = process.env.RAZORPAY_KEY_ID || '';
+    this.keySecret = process.env.RAZORPAY_KEY_SECRET || '';
 
-    if (this.keyId && this.keyId.startsWith('rzp_test_') && this.keySecret && this.keySecret !== 'mock_secret' && this.keySecret !== 'demoSecretKey456') {
+    if (this.keyId && this.keyId.startsWith('rzp_test_') && this.keySecret) {
       try {
         this.rzp = new Razorpay({
           key_id: this.keyId,

@@ -184,3 +184,12 @@ def test_no_double_credit_on_replay(client, webhook_secret):
     # Recovered amount must remain 4999.0, not double
     assert tx_after_1["recovered_amount"] == 4999.0
     assert tx_after_2["recovered_amount"] == 4999.0
+
+
+def test_unconfigured_webhook_fails_closed(client, monkeypatch):
+    monkeypatch.delenv("RAZORPAY_WEBHOOK_SECRET", raising=False)
+    response = client.post("/webhooks/razorpay", json={"event": "payment.captured"},
+                           headers={"X-Razorpay-Signature": "0" * 64,
+                                    "x-razorpay-event-id": "evt_missing_configuration"})
+    assert response.status_code == 500
+    assert response.json()["detail"] == "Webhook secret not configured"
