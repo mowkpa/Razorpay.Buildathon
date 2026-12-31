@@ -52,9 +52,10 @@ export const SystemReliabilityPanel: React.FC = () => {
   const [simulatedFailure, setSimulatedFailure] = useState<string>('PAYMENT_TIMEOUT');
 
   const fetchMetrics = async () => {
+    const api = process.env.NEXT_PUBLIC_API_URL; if (!api) return;
     setIsRefreshing(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/dashboard/reliability');
+      const res = await fetch(api + '/dashboard/reliability');
       if (res.ok) {
         const data = await res.json();
         setMetrics(data);
@@ -94,14 +95,14 @@ export const SystemReliabilityPanel: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                12. SYSTEM RELIABILITY & PRODUCTION SECURITY
+                12. SYSTEM RELIABILITY & SECURITY DEMO
               </h3>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-emerald-950 text-emerald-400 border border-emerald-800/40">
-                100% OPERATIONAL
+                SIMULATED
               </span>
             </div>
             <p className="text-[11px] text-zinc-400">
-              Live telemetry: Razorpay HMAC-SHA256 raw-body signature check · Atomic idempotency · Deterministic state transitions
+              Simulated checks: Razorpay HMAC-SHA256 raw-body signature check · Atomic idempotency · Deterministic state transitions
             </p>
           </div>
         </div>
