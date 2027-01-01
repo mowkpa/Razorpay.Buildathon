@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mapple Recovery AI — Autonomous AI Revenue Recovery for Razorpay',
-  description: 'Built for Razorpay AI Buildathon (Track 03: AI Revenue Recovery). Find revenue slipping away and win it back with bounded AI agents.',
+  title: 'RecoverAI — Payment recovery simulator',
+  description: 'Built for Razorpay AI Buildathon (Track 03: AI Revenue Recovery). Explore retries, policy checks and human review with synthetic transactions.',
   keywords: ['Razorpay', 'Buildathon', 'AI Revenue Recovery', 'Dunning Engine', 'Fintech AI', 'UPI Autopay'],
 };
 
