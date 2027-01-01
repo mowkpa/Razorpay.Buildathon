@@ -2,7 +2,7 @@
 
 The dashboard starts with 300 simulated transactions. Follow one failure through the recovery pipeline and inspect its audit trail. The amounts and recovery rates describe the simulation.
 
-[Local setup](#local-setup) · [Tests](#tests)
+[Live simulator](https://recoverai-mowkpa.vercel.app/) · [Local setup](#local-setup) · [Tests](#tests)
 
 Next.js · TypeScript · FastAPI · SQLAlchemy
 
